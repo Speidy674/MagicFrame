@@ -39,10 +39,10 @@ export default class Core {
             }
         );
 
-        this.cronManager = new CronManager(this.#config);
-
         this.server = new Server(this.#config);
         this.socket = new Socket(this.#config, this.server);
+
+        this.cronManager = new CronManager(this.#config, this.socket);
 
         this.#serverSharedModules();
 
@@ -121,6 +121,7 @@ export default class Core {
 
     #serverSharedModules() {
         this.server.serveModule('/js/utils/Enum.js', 'js/utils/Enum.js');
+        this.server.serveModule('/js/utils/Utils.js', 'js/utils/Utils.js');
         this.server.serveModule('/js/enums/OpCodes.js', 'js/enums/OpCodes.js');
         this.server.serveModule(
             '/js/enums/FrameMode.js',

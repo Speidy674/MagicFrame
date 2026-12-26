@@ -75,6 +75,11 @@ export default class Socket {
         this.#eventEmitter.on(eventName, handler);
     }
 
+    off(eventName, handler) {
+        console.debug('[Socket]', `Deregister Handler for Event '${eventName}'`);
+        this.#eventEmitter.off(eventName, handler);
+    }
+
     emit(eventName, ...data) {
         console.debug('[Socket]', `Emit Event '${eventName}'`);
         this.#io.emit(eventName, ...data);

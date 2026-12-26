@@ -3,6 +3,8 @@ import Media from '../database/models/Media.js';
 import Frame from '../database/models/Frame.js';
 import OpCodes from '../enums/OpCodes.js';
 import FrameStatus from '../enums/FrameStatus.js';
+import { humanReadable, formatBytes } from '../utils/Utils.js';
+import MediaType from '../enums/MediaType.js';
 
 export default class DashboardManager {
     #config;
@@ -104,7 +106,33 @@ export default class DashboardManager {
                 this.sendError(req, res, 404)
                 return
             }
-            res.render('dashboard/media/detail', this.getViewOptions(req, 'Media - ' + media.id));
+
+            let info = `${media.width} x ${media.height}`;
+
+            if (media.duration) {
+                info += ` - ${new Date(media.duration * 1000).toISOString().substring(11, 19)} Length`;
+            }
+
+            res.render('dashboard/media/detail', this.getViewOptions(req, 'Media - ' + media.id, {
+                media: {
+                    id: media.id,
+                    name: media.name,
+                    type: media.type,
+                    mimeType: media.mime_type,
+                    fileSize: formatBytes(media.size),
+                    info: info,
+                },
+                getPreview: () => {
+                    switch (media.type) {
+                        case MediaType.VIDEO.value:
+                            return `<video src="/api/media/${media.id}" class="w-full" controls muted autoplay></video>`
+                        case MediaType.IMAGE.value:
+                            return `<img src="/api/media/${media.id}" class="w-full"></img>`
+                        default:
+                            return `Unkown Type Preview for ${media.type}`
+                    }
+                }
+            }));
         });
 
         this.router.get('/crons', async (req, res) => {

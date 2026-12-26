@@ -26,6 +26,10 @@ import { Enum, EnumEntry } from '../utils/Enum.js';
  *
  * @property {OpCodeEntry} RELOAD
  *
+ * @property {OpCodeEntry} CRON_STARTED
+ * @property {OpCodeEntry} CRON_FINISHED
+ * @property {OpCodeEntry} CRON_FAILED
+ *
  * @property {OpCodeEntry} DASHBOARD_LOGIN
  */
 
@@ -52,6 +56,10 @@ const OpCodes = new Enum({
     FRAME_RESUME: 'frame.resume',
 
     RELOAD: 'reload',
+
+    CRON_STARTED: 'cron_started',
+    CRON_FINISHED: 'cron_finished',
+    CRON_FAILED: 'cron_failed',
 
     DASHBOARD_LOGIN: 'dashboard.login',
 });

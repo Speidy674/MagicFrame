@@ -1,13 +1,17 @@
 import { toHuman } from 'cron-translate';
 import cron from 'node-cron';
+import OpCodes from '../enums/OpCodes.js';
 
 export default class CronManager {
     #config;
+    #socket;
     #tasks = new Map();
 
-    constructor(config) {
+    constructor(config, socket) {
         console.log('[CronManager]', 'init');
         this.#config = config;
+        this.#socket = socket;
+
         this.#tasks = new Map();
     }
 
@@ -42,18 +46,22 @@ export default class CronManager {
 
         this.#tasks.set(key, task);
 
-        this.#setTaskEventListiner(task);
+        this.#setTaskEventListiner(key, task);
 
         return task;
     }
 
-    #setTaskEventListiner(task) {
+    #setTaskEventListiner(key, task) {
         task.on('execution:started', (ctx) => {
             console.debug(
                 '[CronManager]',
                 `'${task.name}'`,
                 `startet: Reason ${ctx.execution.reason}`
             );
+
+            this.#socket.sendTo('dashboards', OpCodes.CRON_STARTED.value, {
+                id: key,
+            });
         });
 
         task.on('execution:finished', (ctx) => {
@@ -62,6 +70,10 @@ export default class CronManager {
                 `'${task.name}'`,
                 `done in ${ctx.execution?.finishedAt - ctx.execution?.startedAt}ms`
             );
+
+            this.#socket.sendTo('dashboards', OpCodes.CRON_FINISHED.value, {
+                id: key,
+            });
         });
 
         task.on('execution:failed', (ctx) => {
@@ -71,6 +83,10 @@ export default class CronManager {
                 'failed:',
                 ctx.execution?.error?.message
             );
+
+            this.#socket.sendTo('dashboards', OpCodes.CRON_FAILED.value, {
+                key: key,
+            });
         });
     }
 

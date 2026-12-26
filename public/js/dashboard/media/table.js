@@ -3,7 +3,7 @@ import template from '/js/utils/template.js';
 import BaseDashboard from '/js/dashboard/base.js';
 import OpCodesIm from '/js/enums/OpCodes.js';
 import pagination from '/js/utils/pagination.js';
-import { humanReadable, formatBytes } from '/js/utils/utils.js';
+import { humanReadable, formatBytes } from '/js/utils/Utils.js';
 
 /** @typedef {import("../../../../js/enums/OpCodes.js").OpCodesType} OpCodesType */
 

@@ -31,14 +31,26 @@ class Dashboard extends BaseDashboard {
     }
 
     handlePageSocketListener() {
-        /*
         this.connectionManager.on(
-            OpCodes.FRAME_UPDATED.value,
-            ({ id: frameId }) => {
-                this.updateFrame(frameId);
+            OpCodes.CRON_STARTED.value,
+            ({ id: cronKey }) => {
+                this.updateItem(cronKey);
             }
         );
-        */
+
+        this.connectionManager.on(
+            OpCodes.CRON_FAILED.value,
+            ({ id: cronKey }) => {
+                this.updateItem(cronKey);
+            }
+        );
+
+        this.connectionManager.on(
+            OpCodes.CRON_FINISHED.value,
+            ({ id: cronKey }) => {
+                this.updateItem(cronKey);
+            }
+        );
     }
 
     handleEventListener() {
