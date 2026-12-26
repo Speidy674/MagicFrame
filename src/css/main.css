@@ -56,13 +56,13 @@
     --secondary-foreground: oklch(0.00% 0.000 0.00);
     --muted: oklch(32.11% 0.000 89.88);
     --muted-foreground: oklch(76.68% 0.000 89.88);
-    --accent: oklch(70.78% 0.314 328.29);
+    --accent: oklch(72.52% 0.278 326.53);
     --accent-foreground: oklch(0.00% 0.000 0.00);
     --destructive: hsl(0 85% 60%);
     --destructive-foreground: oklch(0.00% 0.000 0.00);
     --border: oklch(32.11% 0.000 89.88);
     --input: oklch(32.11% 0.000 89.88);
-    --ring: oklch(59.31% 0.273 328.36);
+    --ring: oklch(58.22% 0.270 326.49);
     --radius: 0.5rem;
 }
 
@@ -79,13 +79,13 @@
     --secondary-foreground: oklch(18.22% 0.000 89.88);
     --muted: oklch(84.52% 0.000 89.88);
     --muted-foreground: oklch(100.00% 0.000 89.88);
-    --accent: oklch(63.62% 0.292 328.36);
-    --accent-foreground: oklch(18.22% 0.000 89.88);
+    --accent: oklch(52.84% 0.245 326.55);
+    --accent-foreground: oklch(100.00% 0.000 89.88);
     --destructive: hsl(0 62% 30%);
     --destructive-foreground: oklch(21.78% 0.000 89.88);
     --border: oklch(68.30% 0.000 89.88);
     --input: oklch(84.52% 0.000 89.88);
-    --ring: oklch(71.62% 0.303 328.18);
+    --ring: oklch(70.61% 0.300 326.59);
 }
 
 .frame-item {
